@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>⁽♡⁾ 𝒁𝒊𝒂𝒅 𝑬𝒔𝒔𝒂𝒎 | صفحات التواصل</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- خط -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@next/dist/aos.css" rel="stylesheet" />
+
+  <style>
+    :root{
+      --facebook:#1877f2;
+      --tiktok:#000000;
+      --telegram:#0088cc;
+      --whatsapp:#25d366;
+      --youtube:#ff0000;
+      --instagram:#e4405f;
+      --text:#ffffff;
+      --glass: rgba(255,255,255,0.1);
+      --overlay: rgba(0,0,0,0.45);
+      --container-max: 760px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+
+    body{
+      font-family:"Tajawal",sans-serif;
+      color:var(--text);
+      background:#000;
+      min-height:100vh;
+    }
+
+    /* خلفية صورة ثابتة */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:url("zied.jpg") center/cover no-repeat;
+      z-index:-3;
+      filter:brightness(.6) saturate(1.05);
+    }
+
+    .overlay{
+      position:fixed;
+      inset:0;
+      backdrop-filter: blur(6px);
+      background:rgba(0,0,0,0.35);
+      z-index:-2;
+    }
+
+    .wrap{
+      max-width:var(--container-max);
+      margin:48px auto;
+      padding:28px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 12px 40px rgba(0,0,0,0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    .profile{text-align:center;margin-bottom:20px;cursor:pointer}
+
+    .profile-img{
+      width:175px;
+      height:175px;
+      object-fit:cover;
+      border-radius:50%;
+      border:4px solid rgba(255,255,255,0.32);
+      box-shadow:0 10px 30px rgba(0,0,0,0.55);
+      transition:all .35s ease;
+    }
+
+    .profile-img:hover{
+      transform:scale(1.1);
+      box-shadow:0 16px 40px rgba(0,0,0,0.65);
+    }
+
+    h1{margin-top:12px;margin-bottom:5px;font-size:30px}
+    p.bio{
+      color:rgba(255,255,255,0.85);
+      margin-bottom:22px;
+      font-size:16px
+    }
+
+    .social-links{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    @media (max-width:640px){
+      .social-links{grid-template-columns:1fr}
+      .wrap{margin:20px;padding:18px}
+    }
+
+    .social-btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+      padding:16px;
+      border-radius:12px;
+      text-decoration:none;
+      color:#fff;
+      font-weight:700;
+      font-size:17px;
+      overflow:hidden;
+      transition:transform .28s ease, box-shadow .28s ease;
+      border:1px solid rgba(255,255,255,0.08);
+      box-shadow:0 6px 20px rgba(0,0,0,0.45);
+    }
+
+    .social-btn:hover{
+      transform:translateY(-6px) scale(1.04);
+      animation:shake .25s;
+    }
+
+    @keyframes shake{
+      25%{transform:translateX(-4px)}
+      50%{transform:translateX(4px)}
+      75%{transform:translateX(-3px)}
+    }
+
+    .facebook{background:linear-gradient(135deg,var(--facebook),#0e47a1)}
+    .tiktok{background:linear-gradient(135deg,var(--tiktok),#2b2b2b)}
+    .telegram{background:linear-gradient(135deg,var(--telegram),#006caa)}
+    .whatsapp{background:linear-gradient(135deg,var(--whatsapp),#10805f)}
+    .youtube{background:linear-gradient(135deg,var(--youtube),#b50000)}
+    .instagram{background:linear-gradient(135deg,var(--instagram),#a72863)}
+
+    footer{
+      text-align:center;
+      margin-top:22px;
+      color:rgba(255,255,255,0.78);
+      font-size:13px
+    }
+
+    /* نافذة تكبير الصورة */
+    #viewer{
+      position:fixed;
+      inset:0;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:rgba(0,0,0,.85);
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .25s ease;
+      z-index:999;
+    }
+
+    #viewer.show{
+      opacity:1;
+      visibility:visible;
+    }
+
+    #viewer img{
+      max-width:88%;
+      max-height:88%;
+      border-radius:14px;
+      box-shadow:0 0 25px rgba(255,255,255,.35);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+
+  <!-- نافذة عرض الصورة -->
+  <div id="viewer"><img id="viewer-img"></div>
+
+  <main class="wrap">
+    <div class="profile" data-aos="zoom-in">
+      <img src="zied.jpg" alt="Ziad Essam" class="profile-img" id="profileImg">
+      <h1>⁽♡⁾ 𝒁𝒊𝒂𝒅 𝑬𝒔𝒔𝒂𝒎</h1>
+      <p class="bio">صفحات التواصل الإجتماعي</p>
+    </div>
+
+    <section class="social-links">
+
+      <a class="social-btn facebook" href="https://www.facebook.com/share/1AnMGvhBw3/" target="_blank">
+        <i class="fab fa-facebook-f"></i> فيسبوك
+      </a>
+
+      <a class="social-btn tiktok" href="https://www.tiktok.com/@.z_o._z" target="_blank">
+        <i class="fab fa-tiktok"></i> تيك توك
+      </a>
+
+      <a class="social-btn telegram" href="https://t.me/ALHAKM_ZOZ" target="_blank">
+        <i class="fab fa-telegram"></i> تليجرام
+      </a>
+
+      <a class="social-btn whatsapp" href="https://wa.me/201117855874" target="_blank">
+        <i class="fab fa-whatsapp"></i> واتساب
+      </a>
+
+      <a class="social-btn youtube" href="https://youtube.com/@alhakm_zoz" target="_blank">
+        <i class="fab fa-youtube"></i> يوتيوب
+      </a>
+
+      <a class="social-btn instagram" href="https://www.instagram.com/z.e.s_2007" target="_blank">
+        <i class="fab fa-instagram"></i> انستجرام
+      </a>
+    </section>
+
+    <footer>
+      © <span id="year"></span> ⁽♡⁾ 𝒁𝒊𝒂𝒅 𝑬𝒔𝒔𝒂𝒎 — جميع الحقوق محفوظة
+    </footer>
+  </main>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 650, once: true });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // فتح الصورة
+    const profile = document.getElementById("profileImg");
+    const viewer = document.getElementById("viewer");
+    const viewerImg = document.getElementById("viewer-img");
+
+    profile.onclick = () => {
+      viewerImg.src = profile.src;
+      viewer.classList.add("show");
+    };
+
+    viewer.onclick = () => {
+      viewer.classList.remove("show");
+    };
+  </script>
+</body>
+  </html>
